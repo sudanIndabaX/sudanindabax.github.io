@@ -5,7 +5,14 @@
 /* 
  * 2.0 Global Style
  */
-html {
+html, body {
+  overflow-x: hidden; /* Stops the white side-bar scrolling */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+ html {
   font-family: 'Roboto', sans-serif;
   font-size: 16px;
 }
@@ -191,12 +198,12 @@ ul li {
  * 3.4 Helper Class: button
  */
 .btn-white {
-  color: #000;
-  background-color: #fff;
+  color: #f5f5f5;
+  background-color: #04610d;
 }
 .btn-white:hover, .btn-white:focus {
-  color: #000;
-  background-color: #fff;
+  color: #fcfafa;
+  background-color: #044a47;
 }
 
 .btn-black {
@@ -317,15 +324,56 @@ ul li {
 /* 
  * 5.0 Site Header
  */
+/* assets/css/main.css */
+
+/* Base styles for Desktop */
+/* assets/css/main.css */
+
+/* 1. DESKTOP DEFAULT (Unchanged) */
 .site-header {
   width: 100%;
   height: 100%;
   min-height: 100vh;
   position: relative;
   text-align: center;
-  background: url(../images/old_ix_sd_photos/11.jpg) no-repeat center center/cover;
+  /* Desktop Image */
+  background: url(../images/DesktopBackground.jpg) no-repeat center center scroll; 
+  background-size: cover;
   display: table;
 }
+
+/* 2. MOBILE OVERRIDE (Clean Separation) */
+@media (max-width: 768px) {
+  .site-header {
+    /* 
+       A. FIX THE PATH: Added 'images2025/' 
+       B. NO INTERFERENCE: Using 'background' shorthand resets EVERYTHING 
+          (image, position, repeat, attachment) so no desktop styles bleed through.
+    */
+    background: url(../images/MobileBackground.jpg) no-repeat center top !important;
+    background-position: center center !important;
+    
+    /* 
+       C. SIZE: Use 'cover' to fill the screen, or '100% 100%' to stretch it exactly.
+       Since this is a custom mobile image, 'cover' is usually best.
+    */
+    background-size: cover !important;
+    background-repeat:no-repeat !important;
+    
+    /* D. HEIGHT: Ensure the container is tall enough */
+    min-height: 100vh;
+  }
+}
+  
+  .site-header .intro h2 {
+    font-size: 18px; /* Smaller text to fit */
+    margin-top: 20px;
+  }
+  
+  .site-header .intro h1 {
+    font-size: 24px;
+  }
+
 .site-header::before {
   content: "";
   position: absolute;
@@ -369,6 +417,43 @@ ul li {
   font-weight: 300;
 }
 
+
+/* Move the "Apply to attend" text and Register button down */
+.site-header .intro h1 {
+    /* Adjust this value to move it further down. 
+       20vh means "20% of the screen height" */
+    margin-top: 20vh; 
+    
+    /* Optional: Ensure there is space between the text and the button */
+    margin-bottom: 30px; 
+}
+
+/* Mobile Adjustment: Move it down less on phones so it doesn't fall off screen */
+@media (max-width: 768px) {
+    .site-header .intro h1 {
+        margin-top: 10vh; /* Only push down 10% on mobile */
+    }
+}
+
+
+/* Push the Date text (H2) down so it doesn't touch the navbar */
+.site-header .intro h2 {
+    /* Add padding to the top to clear the navigation bar */
+    padding-top: 100px; 
+    
+    /* Ensure line-height is normal so text doesn't overlap itself */
+    line-height: 1.4;
+}
+
+/* Mobile check: Ensure it doesn't take up too much space on phones */
+@media (max-width: 768px) {
+    .site-header .intro h2 {
+        padding-top: 80px;
+        font-size: 18px; /* Slightly smaller text for safety */
+    }
+}
+
+
 @media (min-width: 768px) {
   .navbar-custom {
     background-color: transparent;
@@ -387,10 +472,66 @@ ul li {
  * 6.1 Section: About 
  */
 .about .section-title {
-  margin: 0 0 25px;
+  margin: 0 0 20px;
 }
 .about figure {
-  margin-bottom: 25px;
+  margin-bottom: 10px;
+}
+
+/* Left-align about section content (heading and paragraphs) */
+.about .section-title {
+  text-align: left;
+}
+.about .col-sm-6, .about .about-text {
+  text-align: left;
+}
+
+/* Remove extra spacing between the two about paragraphs */
+.about .col-sm-6 p {
+  margin-bottom: 0;
+}
+
+/* Ensure the about text vertically centers next to the image and has consistent spacing */
+.about .about-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically center the paragraph content to align with the image */
+}
+.about .about-text p {
+  margin-bottom: 10px; /* reduced spacing so paragraphs align more tightly with the image */
+}
+
+/* Center the About heading under the image horizontally within the left column */
+.about .about-text h3.section-title.multiple-title {
+  align-self: center;
+  text-align: center; /* center the heading text itself */
+}
+
+/* On larger screens, make the about row a flex container so both columns stretch equally.
+   This allows the image to fill the left column's height and visually match the paragraphs. */
+@media (min-width: 768px) {
+  .about .row {
+    display: flex;
+    align-items: stretch; /* make columns equal height */
+  }
+
+  .about figure {
+    margin-bottom: 10px;
+    display: block;
+    width: 100%;
+  }
+
+  .about figure img {
+    width: 100%;
+    height: 100%; /* fill the column height */
+    object-fit: cover; /* crop/scale to keep visual balance */
+    display: block;
+  }
+
+  /* ensure text column vertically centers within the row height */
+  .about .about-text {
+    justify-content: center;
+  }
 }
 
 /* 
@@ -431,6 +572,21 @@ ul li {
   object-fit: cover; /* This ensures the image covers the area while maintaining aspect ratio */
 }
 
+/* Compact thumbnail for Speakers section (prospectus preview) */
+.speakers-thumb img {
+  max-width: 180px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  display: inline-block;
+}
+.speakers-thumb { display:flex; align-items:center; justify-content:center; }
+
+@media (max-width: 767px) {
+  .speakers-thumb { margin-top: 15px; }
+  .speakers-thumb img { max-width: 140px; }
+}
+
 /* 
  * 6.4 Section: Registration & Pricing
  */
@@ -459,6 +615,22 @@ ul li {
   padding: 10px;
   border-radius: 5px;
   margin: 0 5px;
+}
+
+/* assets/css/main.css */
+
+/* 1. Push the Countdown DOWN */
+#countdown {
+    /* Increase this value to move it lower. 
+       15vh means "15% of the screen height" */
+    margin-top: 20vh !important; 
+}
+
+/* 2. Pull the "Apply to attend" text BACK UP */
+/* We reduce the margin here so the button doesn't get pushed off the screen */
+.site-header .intro h1 {
+    /* Reduced from the previous 20vh/30vh to 5vh */
+    margin-top: 5vh !important; 
 }
 
 
@@ -814,4 +986,341 @@ ul li {
 #testimonialsCarousel .carousel-control {
   width: 6%;                         /* default is 15% */
   background-image: none;            /* remove gray gradient */
+}
+
+/* Responsive adjustments for Countdown */
+@media (max-width: 767px) {
+  #countdown {
+    font-size: 1.2em; /* Smaller text on mobile */
+  }
+
+  #countdown span {
+    min-width: 60px; /* Reduce width from 80px */
+    padding: 5px;    /* Reduce padding */
+    margin: 0 2px;   /* Reduce margin */
+    font-size: 0.8em;
+  }
+  
+  /* Fix header text size on mobile */
+  .site-header .intro h2 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  
+  .site-header .intro h1 {
+    font-size: 22px;
+  }
+}
+
+iframe {
+  max-width: 100%;
+}
+
+/* Map Fix */
+.location iframe {
+  width: 100% !important; /* Force full width */
+  height: 350px;          /* Set a reasonable height */
+  border: none;
+}
+
+/* New Countdown Styles */
+#countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.time-box {
+  background: rgba(0, 0, 0, 0.8); /* Dark semi-transparent background */
+  color: #fff;
+  padding: 10px;
+  border-radius: 6px;
+  min-width: 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.time-box .num {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.time-box .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  margin-top: 5px;
+  opacity: 0.8;
+}
+
+/* Mobile Tweaks for Countdown */
+@media (max-width: 480px) {
+  .time-box {
+    min-width: 60px; /* Smaller boxes */
+    padding: 8px 5px;
+  }
+  .time-box .num {
+    font-size: 18px; /* Smaller numbers */
+  }
+  .time-box .label {
+    font-size: 10px; /* Smaller text */
+  }
+}
+
+
+/* Force navbar to scroll with the page */
+
+/* assets/css/main.css */
+
+/* --- Custom Schedule Tabs Styling --- */
+
+.schedule-tabs-wrapper {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Flexbox to stretch tabs evenly */
+.nav-tabs.custom-tabs {
+    border-bottom: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: #fff;
+}
+
+.nav-tabs.custom-tabs > li {
+    float: none; /* Override BS3 float */
+    flex: 1;     /* Make all tabs equal width */
+    min-width: 150px;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+/* Default Tab State */
+.nav-tabs.custom-tabs > li > a {
+    margin-right: 0;
+    border: 1px solid #eee;
+    border-radius: 0; /* Square corners */
+    padding: 15px 5px;
+    color: #0c0c0b; /* Orange text for inactive */
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Tab Text Styling */
+.nav-tabs.custom-tabs .day-title {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2em;
+    text-transform: uppercase;
+}
+
+.nav-tabs.custom-tabs .day-desc {
+    display: block;
+    font-size: 0.85em;
+    color: #777;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+/* Hover State */
+.nav-tabs.custom-tabs > li > a:hover {
+    background-color: #fff3e6;
+    border-color: #eee;
+}
+
+/* ACTIVE State (The Orange Box) */
+.nav-tabs.custom-tabs > li.active > a,
+.nav-tabs.custom-tabs > li.active > a:hover,
+.nav-tabs.custom-tabs > li.active > a:focus {
+    color: #fff;
+    background-color: #2F4F4F; /* Main Orange Color */
+    border: 1px solid #0c0c0c;
+    cursor: default;
+    position: relative;
+}
+
+/* Change sub-text color to white when active */
+.nav-tabs.custom-tabs > li.active > a .day-desc {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* The Little Triangle Arrow */
+.nav-tabs.custom-tabs > li.active > a::after {
+    content: "";
+    position: absolute;
+    bottom: -10px; /* Position below the tab */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; 
+    height: 0; 
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #1f1e1d; /* Match the orange color */
+    z-index: 10;
+}
+
+/* Content Area Styling */
+.schedule-content {
+    padding: 30px 0;
+    min-height: 200px;
+}
+
+.schedule-content h4 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #020202;
+}
+
+/* Mobile Responsiveness for Tabs */
+@media (max-width: 768px) {
+    .nav-tabs.custom-tabs {
+        display: block; /* Stack them on mobile */
+    }
+    .nav-tabs.custom-tabs > li {
+        display: block;
+        width: 100%;
+    }
+    /* Hide the arrow on mobile as tabs are stacked */
+    .nav-tabs.custom-tabs > li.active > a::after {
+        display: none;
+    }
+}
+
+
+/* --- ABOUT SECTION HERO (IndabaX Uganda Style) --- */
+
+.about-hero-wrapper {
+    position: relative;
+    width: 100%;
+    /* Update path if your image is in a different folder */
+    background-image: url('../images/AboutTheme.jpg'); 
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 100px 0; /* Creates height */
+    margin-bottom: 60px; /* Space between this and your old content */
+    color: #fff;
+    text-align: left; /* Default text alignment */
+}
+
+/* The Dark Overlay */
+.about-hero-wrapper .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Dark Blue-ish overlay like the reference */
+    background: rgba(10, 20, 50, 0.85); 
+    z-index: 1;
+}
+
+/* Ensure content sits ON TOP of the overlay */
+.about-hero-wrapper .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Typography Styles */
+.hero-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    color: #ddd;
+    margin-bottom: 40px;
+}
+
+.hero-label {
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #fff; /* or match your theme color like #ff6600 */
+    margin-bottom: 15px;
+    border-left: 4px solid #fff; /* Small decorative line on left */
+    padding-left: 15px;
+}
+
+.hero-text {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+/* Margin top for the columns */
+.mt-content {
+    margin-top: 40px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 24px;
+    }
+    .about-hero-wrapper {
+        padding: 60px 0;
+    }
+    .col-md-6 {
+        margin-bottom: 30px;
+    }
+}
+
+
+/* Move the About Title down to reveal background image text */
+.hero-title {
+    /* Adjust this number: higher number = moves further down */
+    margin-top: 150px; 
+}
+
+/* On Mobile: Move it down less so it fits on screen */
+@media (max-width: 768px) {
+    .hero-title {
+        margin-top: 80px;
+    }
+}
+
+
+/* 1. Reduce the height of the main wrapper */
+.about-hero-wrapper {
+    /* Reduced from 100px to 40px to make it much shorter */
+    padding: 40px 0 !important; 
+}
+
+/* 2. Reduce space between the Main Title and the 2 Columns below it */
+.mt-content {
+    /* Reduced from 40px to 20px */
+    margin-top: 20px !important; 
+}
+
+/* 3. Reduce space below the subtitle */
+.hero-subtitle {
+    /* Reduced from 40px to 10px */
+    margin-bottom: 10px !important; 
+}
+
+
+/* Remove ONLY the top spacing of the About section to close the gap */
+#about {
+    padding-top: 0 !important;
+}
+
+
+/* Style the Virtual Location Image */
+.virtual-img {
+    width: 100%;        /* Fill the container width */
+    height: auto;       /* Keep the correct shape (don't stretch) */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5); /* Add a shadow for depth */
+    border: 1px solid #f7f1f1; /* Subtle border to match dark theme */
 }
